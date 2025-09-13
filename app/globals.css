@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Traffic Dashboard Design System */
+
+@layer base {
+  :root {
+    /* Premium Dark Theme */
+    --background: 218 23% 6%;
+    --foreground: 218 15% 95%;
+
+    --card: 218 23% 8%;
+    --card-foreground: 218 15% 95%;
+
+    --popover: 218 28% 10%;
+    --popover-foreground: 218 15% 95%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 218 15% 95%;
+
+    --secondary: 218 23% 12%;
+    --secondary-foreground: 218 15% 85%;
+
+    --muted: 218 23% 10%;
+    /* --muted-foreground: 218 15% 60%; */
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 218 15% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 218 15% 95%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 218 15% 95%;
+
+    --warning: 43 89% 56%;
+    --warning-foreground: 218 15% 95%;
+
+    --border: 218 23% 15%;
+    --input: 218 23% 12%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Premium Gradients */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(199, 89%, 48%) 0%,
+      hsl(217, 91%, 60%) 100%
+    );
+    --gradient-secondary: linear-gradient(
+      135deg,
+      hsl(218, 23%, 12%) 0%,
+      hsl(218, 23%, 18%) 100%
+    );
+    --gradient-glass: linear-gradient(
+      135deg,
+      hsla(218, 23%, 15%, 0.8) 0%,
+      hsla(218, 23%, 10%, 0.6) 100%
+    );
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(218, 23%, 6%) 0%,
+      hsl(218, 28%, 10%) 50%,
+      hsl(199, 89%, 8%) 100%
+    );
+
+    /* Shadows & Effects */
+    --shadow-glass: 0 8px 32px hsla(199, 89%, 48%, 0.1);
+    --shadow-premium: 0 25px 50px -12px hsla(199, 89%, 48%, 0.25);
+    --shadow-glow: 0 0 30px hsla(199, 89%, 48%, 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Sidebar */
+    --sidebar-background: 218 28% 10%;
+    --sidebar-foreground: 218 15% 85%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 218 15% 95%;
+    --sidebar-accent: 218 23% 15%;
+    --sidebar-accent-foreground: 218 15% 85%;
+    --sidebar-border: 218 23% 18%;
+    --sidebar-ring: 199 89% 48%;
+  }
+
+  .dark {
+    /* Dark mode uses same values for consistency */
+    --background: 218 23% 6%;
+    --foreground: 218 15% 95%;
+    --card: 218 23% 8%;
+    --card-foreground: 218 15% 95%;
+    --popover: 218 28% 10%;
+    --popover-foreground: 218 15% 95%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 218 15% 95%;
+    --secondary: 218 23% 12%;
+    --secondary-foreground: 218 15% 85%;
+    --muted: 218 23% 10%;
+    --muted-foreground: 218 15% 60%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 218 15% 95%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 218 15% 95%;
+    --border: 218 23% 15%;
+    --input: 218 23% 12%;
+    --ring: 199 89% 48%;
+    --sidebar-background: 218 28% 10%;
+    --sidebar-foreground: 218 15% 85%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 218 15% 95%;
+    --sidebar-accent: 218 23% 15%;
+    --sidebar-accent-foreground: 218 15% 85%;
+    --sidebar-border: 218 23% 18%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+  .text-muted-foreground {
+    color: #9ba4b1;
+  }
+  /* Premium Glass Morphism */
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(218, 23%, 25%, 0.3);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Premium Glow Effects */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-hover {
+    transition: var(--transition-smooth);
+  }
+
+  .glow-hover:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* Premium Animations */
+  .pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 20px hsla(199, 89%, 48%, 0.4);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 30px hsla(199, 89%, 48%, 0.8);
+    }
+  }
+
+  /* Video Feed Styles */
+  .video-feed {
+    @apply glass rounded-xl overflow-hidden;
+    position: relative;
+  }
+
+  .video-feed::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      hsla(199, 89%, 48%, 0.1) 50%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: var(--transition-smooth);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .video-feed:hover::before {
+    opacity: 1;
+  }
+
+  /* Chart Containers */
+  .chart-container {
+    @apply glass rounded-xl p-6;
+  }
+}
+@layer utilities {
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+  .bg-warning {
+    background-color: hsl(var(--warning));
+  }
+  .bg-destructive {
+    background-color: hsl(var(--destructive));
+  }
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@layer components {
+  /* Premium Button Variants */
+  .btn-premium {
+    @apply relative overflow-hidden;
+    background: var(--gradient-primary);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-premium::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsla(255, 255%, 255%, 0.2),
+      transparent
+    );
+    transition: var(--transition-smooth);
+  }
+
+  .btn-premium:hover::before {
+    left: 100%;
+  }
+
+  .btn-premium:hover {
+    box-shadow: var(--shadow-premium);
+    transform: translateY(-2px);
+  }
+
+  /* Glass Card */
+  .card-glass {
+    @apply glass rounded-xl p-6;
+    transition: var(--transition-smooth);
+  }
+
+  .card-glass:hover {
+    background: linear-gradient(
+      135deg,
+      hsla(218, 23%, 18%, 0.9) 0%,
+      hsla(218, 23%, 12%, 0.7) 100%
+    );
+    transform: translateY(-4px);
+  }
+}
+@layer utilities {
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+}
