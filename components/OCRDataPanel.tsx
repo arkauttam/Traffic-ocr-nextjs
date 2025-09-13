@@ -137,30 +137,50 @@ const OCRStats = () => {
   );
 };
 
+
+
+
 const OCRDetectionsList = () => {
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case "verified": return <CheckCircle className="w-4 h-4 text-success" />;
-      case "pending": return <Clock className="w-4 h-4 text-warning" />;
-      case "flagged": return <AlertCircle className="w-4 h-4 text-destructive" />;
+      case "verified":
+        return <CheckCircle className="w-4 h-4 text-success shrink-0" />;
+      case "pending":
+        return <Clock className="w-4 h-4 text-warning shrink-0" />;
+      case "flagged":
+        return <AlertCircle className="w-4 h-4 text-destructive shrink-0" />;
     }
   };
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case "verified": return <Badge className="bg-success hover:bg-success">Verified</Badge>;
-      case "pending": return <Badge variant="outline" className="text-warning border-warning">Pending</Badge>;
-      case "flagged": return <Badge variant="destructive">Flagged</Badge>;
+      case "verified":
+        return (
+          <Badge className="bg-success hover:bg-success text-white whitespace-nowrap">
+            Verified
+          </Badge>
+        );
+      case "pending":
+        return (
+          <Badge variant="outline" className="text-warning border-warning whitespace-nowrap">
+            Pending
+          </Badge>
+        );
+      case "flagged":
+        return <Badge variant="destructive">Flagged</Badge>;
     }
   };
 
   return (
-    <Card className="card-glass">
+    <Card className="card-glass ">
       <div className="p-6">
+        {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-3">
-            <FileText className="w-6 h-6 text-primary" />
-            <h3 className="text-xl font-semibold text-foreground">Recent OCR Detections</h3>
+          <div className="flex items-center gap- flex-wrap">
+            <FileText className="w-6 h-6 text-primary shrink-0" />
+            <h3 className="text-lg sm:text-xl font-semibold text-foreground">
+              Recent OCR Detections
+            </h3>
           </div>
           <Badge variant="outline" className="text-primary border-primary">
             Live Updates
@@ -169,45 +189,49 @@ const OCRDetectionsList = () => {
 
         <div className="space-y-4">
           {ocrDetections.map((detection) => (
-            <div 
+            <div
               key={detection.id}
-              className="flex items-center justify-between p-4 rounded-lg bg-secondary/20 border border-border/30 hover:bg-secondary/30 transition-colors duration-200"
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-lg bg-secondary/20 border border-border/30 hover:bg-secondary/30 transition-colors duration-200"
             >
-              <div className="flex items-center space-x-4">
+              {/* Left section */}
+              <div className="flex items-start sm:items-center gap-4 w-full sm:w-auto">
                 {getStatusIcon(detection.status)}
-                <div>
-                  <div className="flex items-center space-x-2 mb-1">
-                    <span className="font-mono text-lg font-bold text-foreground">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="font-mono text-base sm:text-lg font-bold text-foreground break-all">
                       {detection.plateNumber}
                     </span>
                     <Badge variant="outline" className="text-xs">
                       {detection.cameraId}
                     </Badge>
                   </div>
-                  <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-2 text-xs sm:text-sm text-muted-foreground">
                     <span>{detection.vehicleType}</span>
-                    <span>•</span>
+                    <span className="hidden sm:inline">•</span>
                     <span>{detection.speed} mph</span>
-                    <span>•</span>
+                    <span className="hidden sm:inline">•</span>
                     <span>{detection.location}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4">
-                <div className="text-right">
-                  <div className="text-sm text-muted-foreground">{detection.timestamp}</div>
-                  <div className="flex items-center space-x-2">
-                    <Progress 
-                      value={detection.confidence} 
-                      className="w-16 h-2"
+              {/* Right section */}
+              <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 w-full sm:w-auto">
+                <div className="flex flex-col sm:items-end gap-1 sm:gap-2 flex-1">
+                  <span className="text-xs sm:text-sm text-muted-foreground">
+                    {detection.timestamp}
+                  </span>
+                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <Progress
+                      value={detection.confidence}
+                      className="h-2 flex-1 sm:w-24"
                     />
                     <span className="text-xs font-medium text-primary">
                       {detection.confidence}%
                     </span>
                   </div>
                 </div>
-                {getStatusBadge(detection.status)}
+                <div className="mt-2 sm:mt-0 sm:ml-2">{getStatusBadge(detection.status)}</div>
               </div>
             </div>
           ))}
@@ -216,6 +240,8 @@ const OCRDetectionsList = () => {
     </Card>
   );
 };
+
+
 
 const OCRDataPanel = () => {
   return (

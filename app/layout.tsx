@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./App.css";
 import ClientProviders from "./ClientProviders";
+import Providers from "./Providers";
 
 export const metadata: Metadata = {
   title: "TrafficVision Pro",
@@ -12,7 +13,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <ClientProviders>{children}</ClientProviders>
+        <Providers>
+          <ClientProviders>
+            {children}
+          </ClientProviders>
+        </Providers>
       </body>
     </html>
   );

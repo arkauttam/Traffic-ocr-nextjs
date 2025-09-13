@@ -56,10 +56,10 @@ export function AppSidebar() {
 
   return (
     <Sidebar
-      className={`${isCollapsed ? "w-16" : "w-64"} glass border-r border-border/50 transition-all duration-300`}
+      className={`${isCollapsed ? "w-24" : "w-64"} glass border-r border-border/50 transition-all duration-300`}
       collapsible="icon"
     >
-      <SidebarContent className="p-4">
+      <SidebarContent className={`${isCollapsed ? "p-0" : "p-4"}`}>
         {/* Logo Section */}
         <div className="mb-8 flex items-center space-x-3">
           <div className="w-10 h-10 rounded-xl bg-transparent flex items-center justify-center">

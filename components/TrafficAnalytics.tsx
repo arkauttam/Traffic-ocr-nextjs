@@ -95,7 +95,7 @@ const TrafficFlowChart = () => {
     { hour: "13:00", vehicles: 69, capacity: 85 },
     { hour: "14:00", vehicles: 58, capacity: 85 },
     { hour: "15:00", vehicles: 71, capacity: 85 },
-    { hour: "16:00", vehicles: 89, capacity: 85 }, // fixed typo here
+    { hour: "16:00", vehicles: 89, capacity: 85 }, 
     { hour: "17:00", vehicles: 95, capacity: 85 },
   ];
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 import { useState, useRef } from "react";
 import {
   Camera,
@@ -13,9 +15,8 @@ import {
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
-// ✅ Put images inside /public/assets/
 import trafficCam1 from "/public/assets/traffic-cam-1.jpg";
 import trafficCam2 from "/public/assets/traffic-cam-2.jpg";
 
@@ -24,9 +25,10 @@ interface VideoFeedProps {
   title: string;
   location: string;
   status: "online" | "offline" | "warning";
-  image: any;
+  image?: StaticImageData | null;
   vehicleCount: number;
   lastUpdate: string;
+  videoUrl?: string;
 }
 
 const VideoFeedCard = ({
@@ -37,6 +39,7 @@ const VideoFeedCard = ({
   image,
   vehicleCount,
   lastUpdate,
+  videoUrl,
 }: VideoFeedProps) => {
   const [isMuted, setIsMuted] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -50,10 +53,8 @@ const VideoFeedCard = ({
         if (videoRef.current.requestFullscreen) {
           await videoRef.current.requestFullscreen();
         }
-      } else {
-        if (document.exitFullscreen) {
-          await document.exitFullscreen();
-        }
+      } else if (document.exitFullscreen) {
+        await document.exitFullscreen();
       }
       setIsFullscreen(!isFullscreen);
     } catch (error) {
@@ -68,7 +69,6 @@ const VideoFeedCard = ({
       case "warning":
         return "status-warning";
       case "offline":
-        return "status-offline";
       default:
         return "status-offline";
     }
@@ -84,19 +84,13 @@ const VideoFeedCard = ({
           muted={isMuted}
           loop
           playsInline
-          poster={image.src}
-        >
-          {/* Simulated video stream */}
-          <source src={`data:video/mp4;base64,`} type="video/mp4" />
-          {/* ✅ Fallback Image with Next.js Image */}
-          <Image
-            src={image}
-            alt={title}
-            fill
-            className="object-cover"
-            priority
-          />
-        </video>
+          src={videoUrl}
+          poster={image && "src" in image ? image.src : undefined}
+        />
+        {/* Show fallback image only when no videoUrl */}
+        {!videoUrl && image && (
+          <Image src={image} alt={title} fill className="object-cover" priority />
+        )}
 
         {/* Overlay Controls */}
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -180,12 +174,16 @@ const VideoFeedCard = ({
 };
 
 const VideoFeedGrid = () => {
-  const feedData: VideoFeedProps[] = [
+  // Grab uploaded videos from Redux
+  const uploadedVideos = useSelector((state: RootState) => state.video.videos);
+
+  // Static sample feeds (unchanged)
+  const staticFeeds = [
     {
       id: "CAM-001",
       title: "Main Intersection",
       location: "5th Ave & Broadway",
-      status: "online",
+      status: "online" as const,
       image: trafficCam1,
       vehicleCount: 24,
       lastUpdate: "2s ago",
@@ -194,7 +192,7 @@ const VideoFeedGrid = () => {
       id: "CAM-002",
       title: "Highway 101",
       location: "Mile Marker 45",
-      status: "online",
+      status: "online" as const,
       image: trafficCam2,
       vehicleCount: 56,
       lastUpdate: "1s ago",
@@ -203,7 +201,7 @@ const VideoFeedGrid = () => {
       id: "CAM-003",
       title: "Downtown Bridge",
       location: "Central Bridge Entrance",
-      status: "warning",
+      status: "warning" as const,
       image: trafficCam1,
       vehicleCount: 18,
       lastUpdate: "5s ago",
@@ -212,27 +210,51 @@ const VideoFeedGrid = () => {
       id: "CAM-004",
       title: "School Zone",
       location: "Lincoln Elementary",
-      status: "online",
+      status: "online" as const,
       image: trafficCam2,
       vehicleCount: 8,
       lastUpdate: "3s ago",
     },
   ];
 
+  const activeCount =
+    uploadedVideos.length +
+    staticFeeds.filter((f) => f.status === "online").length;
+
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <Camera className="w-6 h-6 text-primary" />
-          <h2 className="text-2xl font-bold text-foreground">Live Video Feeds</h2>
+          <h2 className="text-2xl font-bold text-foreground">
+            Live Video Feeds
+          </h2>
         </div>
         <Badge variant="outline" className="text-primary border-primary">
-          {feedData.filter((f) => f.status === "online").length} Active
+          {activeCount} Active
         </Badge>
       </div>
 
+      {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6">
-        {feedData.map((feed) => (
+        {/* Render uploaded videos first */}
+        {uploadedVideos.map((v) => (
+          <VideoFeedCard
+            key={v.id}
+            id={v.id}
+            title={v.name}
+            location="Uploaded Video"
+            status="online"
+            image={null}
+            vehicleCount={0}
+            lastUpdate="Just now"
+            videoUrl={v.url}
+          />
+        ))}
+
+        {/* Then render static feeds */}
+        {staticFeeds.map((feed) => (
           <VideoFeedCard key={feed.id} {...feed} />
         ))}
       </div>
